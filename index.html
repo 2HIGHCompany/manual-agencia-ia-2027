@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#0a0a0a;color:#fafaf7;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:#fafaf7}
 .w{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-section{padding:clamp(64px,9vw,112px) 0;position:relative}
+section{padding:clamp(36px,4vw,52px) 0;position:relative}
 h1{margin:0;font-size:clamp(38px,4.4vw,64px);line-height:1.02;font-weight:500;letter-spacing:-.035em}
 h2{margin:0;font-size:clamp(30px,3.6vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em}
 h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em}
@@ -25,8 +25,8 @@ p{margin:0}
 .lead{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:620px}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 .kicker{font-size:13px;letter-spacing:.14em;color:#ff5a1f;font-weight:500;text-transform:uppercase}
-.head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:48px}
-.head.center{align-items:center}
+.head{display:flex;flex-direction:column;gap:14px;max-width:820px;margin-bottom:36px}
+.head.center{align-items:center;max-width:960px}
 ol,ul{margin:0;padding:0;list-style:none}
 
 /* barra do topo */
@@ -52,7 +52,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
 
 /* hero */
-.hero{position:relative;padding:clamp(120px,14vw,170px) 0 clamp(48px,6vw,72px);overflow:hidden}
+.hero{position:relative;padding:clamp(112px,12vw,150px) 0 clamp(40px,5vw,56px);overflow:hidden}
 .hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(255,90,31,.22),transparent 70%);animation:brilho 9s ease-in-out infinite alternate;pointer-events:none}
 .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 60% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 20%,transparent 70%);pointer-events:none}
 @keyframes brilho{from{transform:translate(0,0) scale(1)}to{transform:translate(-80px,60px) scale(1.12)}}
@@ -128,7 +128,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 .inc li:hover{border-color:#3d3d3d}
 .inc li:before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:#ff5a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3L14.5 7' fill='none' stroke='%230a0a0a' stroke-width='2.2'/%3E%3C/svg%3E");margin-top:1px}
 .inc strong{font-weight:500}
-.mid{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:40px}
+.mid{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:32px}
 
 /* pra quem */
 .box{border-radius:18px;background:#121212;border:1px solid #222;padding:34px;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.55}
@@ -225,7 +225,7 @@ footer{padding:36px 0 56px;border-top:1px solid #1e1e1e;font-size:13px;color:#8c
 </div>
 </div>
 
-<div class="faixa" style="margin-top:clamp(56px,7vw,88px)" aria-hidden="true"><div>
+<div class="faixa" style="margin-top:clamp(40px,5vw,56px)" aria-hidden="true"><div>
 <span>Mapa de gargalos</span><span>Dossiê do cliente</span><span>Criador de processo</span><span>Briefing e implantação</span><span>Analista diário de contas</span><span>Caçador de verba desperdiçada</span><span>Ritmo de verba</span><span>Criativos de anúncio</span><span>Banco de ângulos</span><span>Relatório em linguagem de dono</span><span>Alerta de cancelamento</span><span>Revisor de entregas</span>
 <span>Mapa de gargalos</span><span>Dossiê do cliente</span><span>Criador de processo</span><span>Briefing e implantação</span><span>Analista diário de contas</span><span>Caçador de verba desperdiçada</span><span>Ritmo de verba</span><span>Criativos de anúncio</span><span>Banco de ângulos</span><span>Relatório em linguagem de dono</span><span>Alerta de cancelamento</span><span>Revisor de entregas</span>
 </div></div>
@@ -244,7 +244,7 @@ footer{padding:36px 0 56px;border-top:1px solid #1e1e1e;font-size:13px;color:#8c
 </section>
 
 <section id="metodo">
-<div class="head center center rv"><p class="kicker">Como funciona</p><h2>90 dias, três fases, uma ordem que não se pula</h2><p class="g" style="font-size:18px;line-height:1.55">Quem automatiza uma operação bagunçada só ganha bagunça mais rápida. Por isso o plano vai nesta ordem, com uma entrega por semana e o material pronto de cada uma.</p></div>
+<div class="head center center rv"><p class="kicker">Como funciona</p><h2>A primeira coisa que a IA precisa fazer na sua agência é organizar a operação</h2><p class="g" style="font-size:18px;line-height:1.55">Por isso o plano começa por aí. São 13 semanas, com uma entrega por semana: primeiro organizar, depois medir e só então automatizar. Cada semana já vem com o material pronto.</p></div>
 <div class="jornada rv">
 <div class="fase on"><span class="tag">Fase 1</span><h3>Organizar</h3><p class="sem">Semanas 1 a 4</p><ul><li>Diagnóstico da operação</li><li>Pasta e contexto de cada cliente</li><li>Limites da IA e quem revisa</li><li>Modelo de funil de cada cliente</li></ul><div class="barra-prog"><i style="--p:33%"></i></div></div>
 <div class="fase"><span class="tag">Fase 2</span><h3>Medir</h3><p class="sem">Semanas 5 a 8</p><ul><li>Linha de base de horas da equipe</li><li>Rastreamento do anúncio até a venda</li><li>Leitura diária das contas com IA</li><li>Planilha semanal e relatório de uma página</li></ul><div class="barra-prog"><i style="--p:66%"></i></div></div>
@@ -325,7 +325,7 @@ footer{padding:36px 0 56px;border-top:1px solid #1e1e1e;font-size:13px;color:#8c
 </div>
 </section>
 
-<section id="preco" style="padding:clamp(64px,10vw,128px) 0;display:flex;flex-direction:column;gap:40px">
+<section id="preco" style="padding:clamp(40px,5vw,64px) 0 clamp(56px,7vw,88px);display:flex;flex-direction:column;gap:32px">
 <h2 class="rv" style="font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.035em;max-width:820px">Comece 2027 com a operação organizada, e não com mais uma contratação</h2>
 <div class="oferta rv" style="--d:.1s">
 <div><p style="font-size:13px;letter-spacing:.1em;font-weight:600">O QUE VOCÊ LEVA</p><ul style="margin-top:12px">
