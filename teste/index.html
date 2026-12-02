@@ -109,6 +109,14 @@ footer{padding:26px 0;border-top:1px solid #1e1e1e;font-size:13px;color:#8c8c88}
 <footer><div class="w">2HIGH Company</div></footer>
 
 <script>
+/* Guarda a origem (UTMs) de quem chega no teste, pra ela seguir até o checkout */
+function lerUtm(){var k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'],q=new URLSearchParams(location.search),u={},tem=false;
+k.forEach(function(n){var v=q.get(n);if(v){u[n]=v;tem=true}});
+try{if(tem){localStorage.setItem('utm2h',JSON.stringify(u))}else{u=JSON.parse(localStorage.getItem('utm2h')||'{}')}}catch(e){}
+return u}
+lerUtm();
+</script>
+<script>
 (function(){
 var Q=[
 ['Contexto do cliente','Cada cliente tem um documento único com negócio, oferta, público, metas e restrições.'],
@@ -169,7 +177,10 @@ $('rnivel').textContent=nivel;$('rtexto').textContent=txt;
 $('rareas').innerHTML=AREAS.map(function(a){var p=Math.round(soma[a]/8*100);
 return '<div class="area'+(fracas.indexOf(a)>-1?' fraca':'')+'"><span>'+a+'</span><span class="b"><i style="width:'+Math.max(p,3)+'%"></i></span><span>'+p+'</span></div>'}).join('');
 $('rfracas').innerHTML=fracas.map(function(a){return '<div class="card"><b>'+a.toUpperCase()+' · '+DICA[a][0].toUpperCase()+'</b><span>'+DICA[a][1]+'</span></div>'}).join('');
-$('rcta').href='/?utm_source=teste&utm_medium=resultado&utm_content='+encodeURIComponent(fracas[0]);
+(function(){var u=lerUtm(),l=new URLSearchParams();
+if(Object.keys(u).length){Object.keys(u).forEach(function(n){l.set(n,u[n])});l.set('utm_term','teste_'+fracas[0])}
+else{l.set('utm_source','teste');l.set('utm_medium','resultado');l.set('utm_content',fracas[0])}
+$('rcta').href='/?'+l.toString()})();
 tela('resultado');
 px('track','Lead',{content_name:'Teste de maturidade',value:nota,currency:'BRL'});
 px('trackCustom','ResultadoTeste',{nota:nota,area_fraca_1:fracas[0],area_fraca_2:fracas[1]});
