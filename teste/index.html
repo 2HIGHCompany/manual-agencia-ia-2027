@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de maturidade da operação | 2HIGH</title>
+<meta name="description" content="20 perguntas, 3 minutos. Descubra o que na sua agência já está pronto pra IA e quais duas áreas você precisa arrumar primeiro.">
+<meta property="og:title" content="Sua agência está pronta pra IA?">
+<meta property="og:description" content="Teste de maturidade da operação: 20 perguntas, 3 minutos, resultado na hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Pixel da Meta: cole o ID entre as aspas. Vazio = pixel desligado. */
+var PIXEL_ID='';
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');}
+function px(){if(window.fbq)fbq.apply(null,arguments)}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0a0a0a;color:#fafaf7;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body:before{content:"";position:fixed;top:-30%;right:-20%;width:800px;height:800px;background:radial-gradient(closest-side,rgba(255,90,31,.16),transparent 70%);pointer-events:none}
+.w{width:100%;max-width:640px;margin:0 auto;padding:0 22px;position:relative}
+header{padding:22px 0;border-bottom:1px solid #1e1e1e}
+header .w{display:flex;justify-content:space-between;align-items:center;max-width:960px}
+.marca{font-size:14px;font-weight:600;text-decoration:none;color:#fafaf7}
+.marca span{color:#8c8c88;font-weight:400;margin-left:10px}
+main{flex:1;display:flex;align-items:center;padding:40px 0 60px}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.04;font-weight:500;letter-spacing:-.035em}
+h2{margin:0;font-size:clamp(24px,4.4vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+p{margin:0}
+.g{color:#a6a6a2}
+.o{color:#ff5a1f}
+.kicker{font-size:12px;letter-spacing:.14em;color:#ff5a1f;font-weight:600;text-transform:uppercase}
+.stack{display:flex;flex-direction:column;gap:20px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:#ff5a1f;color:#0a0a0a;border:0;border-radius:999px;text-decoration:none;font:600 14px 'Inter Tight',sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .3s;width:fit-content}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 40px -6px rgba(255,90,31,.65)}
+.cta.claro{background:transparent;color:#fafaf7;border:1px solid #3a3a3a}
+.lead{font-size:18px;line-height:1.55}
+.tela{display:none}.tela.on{display:flex}
+.barra{height:4px;background:#1e1e1e;border-radius:4px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:#ff5a1f;transition:width .3s}
+.topo-q{display:flex;justify-content:space-between;font-size:13px;color:#8c8c88}
+.ops{display:flex;flex-direction:column;gap:10px}
+.op{text-align:left;padding:18px 20px;border:1px solid #2a2a2a;border-radius:14px;background:#121212;color:#fafaf7;font:16px/1.4 'Inter Tight',sans-serif;cursor:pointer;transition:border-color .15s,background .15s;display:flex;gap:14px;align-items:center}
+.op:hover,.op:focus-visible{border-color:#ff5a1f;outline:none}
+.op b{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:13px;color:#a6a6a2}
+.op.sel{border-color:#ff5a1f;background:rgba(255,90,31,.08)}
+.op.sel b{background:#ff5a1f;border-color:#ff5a1f;color:#0a0a0a}
+.voltar{background:none;border:0;color:#8c8c88;font:14px 'Inter Tight',sans-serif;cursor:pointer;padding:0;width:fit-content}
+.voltar:hover{color:#fafaf7}
+.nota{font-size:clamp(64px,14vw,96px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.areas{display:flex;flex-direction:column;gap:12px}
+.area{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;font-size:14px}
+.area .b{height:8px;background:#1e1e1e;border-radius:8px;overflow:hidden}
+.area .b i{display:block;height:100%;background:#5a5a56;border-radius:8px}
+.area.fraca .b i{background:#ff5a1f}
+.area span:last-child{text-align:right;color:#a6a6a2}
+.card{border:1px solid #2a2a2a;border-radius:16px;padding:22px;background:#121212;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5}
+.card b{font-size:12px;color:#ff5a1f;letter-spacing:.12em;font-weight:600}
+.oferta{border:1px solid #ff5a1f;border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(255,90,31,.08),rgba(255,90,31,0));display:flex;flex-direction:column;gap:16px}
+footer{padding:26px 0;border-top:1px solid #1e1e1e;font-size:13px;color:#8c8c88}
+@media (max-width:520px){.area{grid-template-columns:110px 1fr 36px;font-size:13px}.marca span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="marca" href="/">2HIGH<span>Teste de maturidade da operação</span></a></div></header>
+
+<main><div class="w">
+
+<section class="tela on stack" id="inicio">
+<p class="kicker">Teste gratuito · 3 minutos</p>
+<h1>Sua agência está pronta pra <span class="o">IA</span>?</h1>
+<p class="lead g">São 20 frases sobre como a sua operação funciona hoje. No final você vê o que já está pronto e quais duas áreas precisa arrumar antes de colocar IA em cima.</p>
+<p class="g" style="font-size:15px">Responda pensando na agência como ela é hoje, não como você gostaria que fosse.</p>
+<button class="cta" id="comecar">COMEÇAR O TESTE →</button>
+</section>
+
+<section class="tela stack" id="pergunta">
+<div class="topo-q"><span id="qarea"></span><span id="qnum"></span></div>
+<div class="barra"><i id="qbarra"></i></div>
+<h2 id="qtexto"></h2>
+<div class="ops" id="ops">
+<button class="op" data-v="2"><b>2</b>Acontece sempre, com qualquer pessoa da equipe</button>
+<button class="op" data-v="1"><b>1</b>Acontece às vezes, ou depende de quem faz</button>
+<button class="op" data-v="0"><b>0</b>Não acontece</button>
+</div>
+<button class="voltar" id="voltar">← voltar</button>
+</section>
+
+<section class="tela stack" id="resultado">
+<p class="kicker">Seu resultado</p>
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="nota" id="rnota"></span><span class="g" style="font-size:18px">de 100</span></div>
+<h2 id="rnivel"></h2>
+<p class="lead g" id="rtexto"></p>
+<div class="areas" id="rareas"></div>
+<p class="kicker" style="margin-top:12px">Comece por aqui</p>
+<div id="rfracas" class="stack" style="gap:12px"></div>
+<div class="oferta">
+<p class="kicker">Próximo passo</p>
+<h2>O Manual da Agência com IA 2027 tem um capítulo pra cada uma dessas áreas.</h2>
+<p class="g" style="font-size:16px;line-height:1.5">Plano de 90 dias, 12 ferramentas prontas pro Claude e 20 planilhas e modelos pra copiar. A primeira vitória sai no primeiro dia. R$ 167, pagamento único, com 7 dias de garantia.</p>
+<a class="cta" id="rcta" href="/?utm_source=teste&amp;utm_medium=resultado">VER O MANUAL →</a>
+</div>
+<button class="voltar" id="refazer">Refazer o teste</button>
+</section>
+
+</div></main>
+
+<footer><div class="w">2HIGH Company</div></footer>
+
+<script>
+(function(){
+var Q=[
+['Contexto do cliente','Cada cliente tem um documento único com negócio, oferta, público, metas e restrições.'],
+['Contexto do cliente','Uma pessoa nova consegue pegar um cliente em até uma semana, sem depender de quem atendia antes.'],
+['Contexto do cliente','Os testes já feitos com cada cliente (o que deu certo e o que não deu) estão registrados.'],
+['Contexto do cliente','Quando a equipe usa IA, ela entrega o contexto do cliente pra IA antes de pedir qualquer coisa.'],
+['Tráfego','Alguém confere todos os dias se as contas estão gastando no ritmo certo e se tem verba indo pro lugar errado.'],
+['Tráfego','O gestor de tráfego sabe quantas vendas cada campanha gerou, não só quantos contatos.'],
+['Tráfego','Existe um modelo de campanha e de funil pra cada tipo de negócio que vocês atendem.'],
+['Tráfego','As decisões de otimização são anotadas com o motivo.'],
+['Conteúdo e social media','Cada peça publicada tem ângulo, formato e objetivo definidos antes de ser produzida.'],
+['Conteúdo e social media','A equipe testa hipóteses de ângulo todo mês, com objetivo de conversão claro.'],
+['Conteúdo e social media','O planejamento do mês seguinte parte do que performou no mês anterior.'],
+['Conteúdo e social media','Dá pra dizer quais posts trouxeram contato ou venda pro cliente.'],
+['Tech e dados','O rastreamento está conferido do anúncio até a venda em todos os clientes ativos.'],
+['Tech e dados','O CRM de cada cliente mostra a origem de cada contato.'],
+['Tech e dados','Vocês sabem o tempo de resposta do comercial do cliente aos contatos que a agência gera.'],
+['Tech e dados','Uma página nova vai pro ar em até três dias.'],
+['Relatório e gestão','O relatório mensal cabe em uma página e termina com uma decisão ou recomendação.'],
+['Relatório e gestão','Montar o relatório de um cliente leva menos de 30 minutos.'],
+['Relatório e gestão','Cada entrega que sai pro cliente tem um responsável pela revisão, e esse responsável não é sempre você.'],
+['Relatório e gestão','Vocês percebem sinais de que um cliente vai cancelar antes de ele avisar.']
+];
+var DICA={
+'Contexto do cliente':['Capítulo 1','Sem contexto organizado, a IA entrega resposta genérica e a equipe refaz tudo. Comece com uma pasta por cliente e um documento único com negócio, oferta, público, metas e o que já foi testado.'],
+'Tráfego':['Capítulo 2','O gestor passa a semana operando e não analisando. Tire da mão dele a leitura diária das contas e o preenchimento de planilha, e meça vendas por campanha, não só contatos.'],
+'Conteúdo e social media':['Capítulo 3','Postar por postar não mostra o que funciona. Teste três ângulos e três formatos por mês, com objetivo definido, e planeje o mês seguinte em cima do que performou.'],
+'Tech e dados':['Capítulo 4','A IA só é tão boa quanto o dado que recebe. Confira o rastreamento do anúncio até a venda e combine com o cliente como o CRM registra a origem de cada contato.'],
+'Relatório e gestão':['Capítulo 5','Relatório longo não segura cliente. Uma página, poucos números, uma decisão no final, e sinais de cancelamento acompanhados toda semana.']
+};
+var AREAS=['Contexto do cliente','Tráfego','Conteúdo e social media','Tech e dados','Relatório e gestão'];
+var r=[],i=0,$=function(id){return document.getElementById(id)};
+function tela(id){document.querySelectorAll('.tela').forEach(function(t){t.classList.toggle('on',t.id===id)});scrollTo(0,0)}
+function mostra(){
+$('qarea').textContent=Q[i][0];$('qnum').textContent=(i+1)+' de '+Q.length;
+$('qbarra').style.width=(i/Q.length*100)+'%';$('qtexto').textContent=Q[i][1];
+document.querySelectorAll('.op').forEach(function(b){b.classList.toggle('sel',+b.dataset.v===r[i])});
+$('voltar').style.visibility=i?'visible':'hidden';
+}
+$('comecar').onclick=function(){r=[];i=0;tela('pergunta');mostra();px('trackCustom','InicioTeste')};
+document.querySelectorAll('.op').forEach(function(b){b.onclick=function(){
+r[i]=+b.dataset.v;b.classList.add('sel');
+setTimeout(function(){if(i<Q.length-1){i++;mostra()}else{fim()}},180)}});
+$('voltar').onclick=function(){if(i>0){i--;mostra()}};
+$('refazer').onclick=function(){tela('inicio')};
+function fim(){
+var soma={},tot=0;AREAS.forEach(function(a){soma[a]=0});
+Q.forEach(function(q,k){soma[q[0]]+=r[k];tot+=r[k]});
+var nota=Math.round(tot/(Q.length*2)*100);
+var ord=AREAS.slice().sort(function(a,b){return soma[a]-soma[b]});
+var fracas=ord.slice(0,2);
+$('rnota').textContent=nota;
+var nivel,txt;
+if(nota<40){nivel='Operação na cabeça das pessoas';txt='Hoje a agência depende de quem faz. Colocar IA agora só acelera a bagunça. O primeiro passo é organizar, e a boa notícia é que isso é o que dá retorno mais rápido.'}
+else if(nota<70){nivel='Operação no meio do caminho';txt='Parte da casa está arrumada, mas ainda tem processo dependendo de pessoa. Arrumando as duas áreas mais fracas, a IA começa a devolver tempo de verdade pra equipe.'}
+else{nivel='Operação pronta pra escalar com IA';txt='A base está organizada. O ganho agora está em automatizar o que é repetitivo e fazer a equipe atual dar conta de mais clientes.'}
+$('rnivel').textContent=nivel;$('rtexto').textContent=txt;
+$('rareas').innerHTML=AREAS.map(function(a){var p=Math.round(soma[a]/8*100);
+return '<div class="area'+(fracas.indexOf(a)>-1?' fraca':'')+'"><span>'+a+'</span><span class="b"><i style="width:'+Math.max(p,3)+'%"></i></span><span>'+p+'</span></div>'}).join('');
+$('rfracas').innerHTML=fracas.map(function(a){return '<div class="card"><b>'+a.toUpperCase()+' · '+DICA[a][0].toUpperCase()+'</b><span>'+DICA[a][1]+'</span></div>'}).join('');
+$('rcta').href='/?utm_source=teste&utm_medium=resultado&utm_content='+encodeURIComponent(fracas[0]);
+tela('resultado');
+px('track','Lead',{content_name:'Teste de maturidade',value:nota,currency:'BRL'});
+px('trackCustom','ResultadoTeste',{nota:nota,area_fraca_1:fracas[0],area_fraca_2:fracas[1]});
+}
+$('rcta').addEventListener('click',function(){px('trackCustom','CliqueManualDoTeste')});
+})();
+</script>
+</body>
+</html>
