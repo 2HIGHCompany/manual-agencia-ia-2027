@@ -362,5 +362,15 @@ var b=document.querySelector('.barra'),h=document.querySelector('.hero');
 addEventListener('scroll',function(){b.classList.toggle('mostra',scrollY>h.offsetHeight*.7)},{passive:true});
 })();
 </script>
+<script>
+/* Repassa as UTMs da página para o link do checkout da Kiwify */
+(function(){
+var k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'],q=new URLSearchParams(location.search),u={},tem=false;
+k.forEach(function(n){var v=q.get(n);if(v){u[n]=v;tem=true}});
+try{if(tem){localStorage.setItem('utm2h',JSON.stringify(u))}else{u=JSON.parse(localStorage.getItem('utm2h')||'{}')}}catch(e){}
+if(!Object.keys(u).length)return;
+document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){var l=new URL(a.href);Object.keys(u).forEach(function(n){l.searchParams.set(n,u[n])});a.href=l.toString()});
+})();
+</script>
 </body>
 </html>
