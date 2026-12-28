@@ -2,12 +2,16 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
+// mede desde a entrada; quem recusou no aviso de cookies não é medido
+let semMedida=false;try{semMedida=localStorage.medicao==="nao"}catch(e){}
+if(!semMedida){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'1429249982621979');fbq('init','1429249982621979');fbq('track','PageView');
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('js',new Date());gtag('config','G-8X526SGQCE');gtag('config','AW-17878267015');
+const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-8X526SGQCE';document.head.appendChild(g);
+}
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8X526SGQCE"></script>
 <title>2HIGH | Central da operação para agências</title>
 <link rel="canonical" href="https://www.2highcompany.com.br/">
 <meta property="og:title" content="Veja todos os clientes da sua agência num lugar só">
@@ -160,9 +164,20 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding-bloc
 <fieldset><legend>Onde seus clientes anunciam</legend><div class="op"><label><input type="checkbox" id="meta" name="onde" value="Meta Ads">Meta Ads</label><label><input type="checkbox" id="google" name="onde" value="Google Ads">Google Ads</label><label><input type="checkbox" id="outro" name="onde" value="Outros">Outros</label></div></fieldset>
 <label class="w">CRM que você usa<input id="crm" name="crm" placeholder="Se não usa, escreva nenhum" required></label>
 <button class="bt w" type="submit">QUERO VER FUNCIONANDO →</button>
-<small class="w">Seus dados servem só para combinar a demonstração com você. O site usa Meta e Google para medir as visitas e os pedidos.</small>
+<small class="w">Seus dados servem só para combinar a demonstração com você. O site usa Meta e Google para medir as visitas e os pedidos. <a href="/privacidade/" target="_blank">Política de privacidade</a></small>
 </form><div id="fim" hidden tabindex="-1"><h3></h3><p></p><a class="bt" target="_blank" rel="noopener"></a><small></small><button type="button">Corrigir minhas respostas</button></div></div></div></section>
-<footer class="in"><span>2HIGH Company</span><a href="https://www.instagram.com/2high.co/">@2high.co</a><a href="https://manual.2highcompany.com.br">Manual da Agência com IA</a></footer>
+<footer class="in"><span>2HIGH Company</span><a href="https://www.instagram.com/2high.co/">@2high.co</a><a href="https://manual.2highcompany.com.br">Manual da Agência com IA</a><a href="/privacidade/">Política de privacidade</a><a href="#cookies" id="mudar">Mudar minha escolha de cookies</a></footer>
+<style>#ck{position:fixed;z-index:50;left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));background:#141414;color:#fafaf7;border:1px solid #2a2a2a;border-radius:18px;padding:18px 20px;font-size:15px;line-height:1.45;box-shadow:0 12px 40px #000a}#ck[hidden]{display:none}#ck p{color:#a6a6a2;margin:4px 0 14px}#ck a{color:inherit}#ck div{display:flex;gap:10px}#ck button{flex:1;min-height:44px;border:1px solid #fafaf7;border-radius:99px;background:none;color:#fafaf7;font:500 15px "Inter Tight",Inter,Arial,sans-serif;cursor:pointer}#ck button:hover{background:#fafaf7;color:#0a0a0a}#pedir small a{color:inherit}</style>
+<aside id="ck" aria-label="Aviso de cookies" hidden><strong>Este site mede as visitas</strong><p>Usamos cookies da Meta e do Google para saber quais anúncios trazem gente para cá. Se você recusar, o site funciona igual. <a href="/privacidade/">Política de privacidade</a></p><div><button type="button" id="ckn">Recusar</button><button type="button" id="cks">Tudo bem</button></div></aside>
+<script>{
+const ck=document.getElementById("ck"),ler=()=>{try{return localStorage.medicao||""}catch(e){return ""}},gravar=v=>{try{localStorage.medicao=v}catch(e){}};
+const abrir=()=>{ck.hidden=false};if(!ler()||location.hash==="#cookies")abrir();
+document.getElementById("mudar").addEventListener("click",e=>{e.preventDefault();abrir();document.getElementById("ckn").focus()});
+document.getElementById("cks").addEventListener("click",()=>{const antes=ler();gravar("sim");ck.hidden=true;if(antes==="nao"){history.replaceState(null,"",location.pathname+location.search);location.reload()}});
+document.getElementById("ckn").addEventListener("click",()=>{const antes=ler();gravar("nao");ck.hidden=true;if(antes==="nao")return;
+ for(const c of document.cookie.split(";")){const n=c.split("=")[0].trim();if(/^(_ga|_gid|_gcl|_fb[pc])/.test(n))for(const d of ["",";domain="+location.hostname,";domain=.2highcompany.com.br"])document.cookie=n+"=;path=/;max-age=0"+d}
+ history.replaceState(null,"",location.pathname+location.search);location.reload()});
+}</script>
 
 <script>{
 const WHATS="5521977018182",f=document.getElementById("f"),fim=document.getElementById("fim"),q=s=>fim.querySelector(s);
