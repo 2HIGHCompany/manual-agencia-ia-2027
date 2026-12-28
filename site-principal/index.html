@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1429249982621979');fbq('init','1429249982621979');fbq('track','PageView');
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-8X526SGQCE');gtag('config','AW-17878267015');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8X526SGQCE"></script>
 <title>2HIGH | Central da operação para agências</title>
 <link rel="canonical" href="https://www.2highcompany.com.br/">
 <meta property="og:title" content="Veja todos os clientes da sua agência num lugar só">
@@ -153,21 +160,33 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px;padding-bloc
 <fieldset><legend>Onde seus clientes anunciam</legend><div class="op"><label><input type="checkbox" id="meta" name="onde" value="Meta Ads">Meta Ads</label><label><input type="checkbox" id="google" name="onde" value="Google Ads">Google Ads</label><label><input type="checkbox" id="outro" name="onde" value="Outros">Outros</label></div></fieldset>
 <label class="w">CRM que você usa<input id="crm" name="crm" placeholder="Se não usa, escreva nenhum" required></label>
 <button class="bt w" type="submit">QUERO VER FUNCIONANDO →</button>
-<small class="w">Seus dados servem só para combinar a demonstração com você.</small>
+<small class="w">Seus dados servem só para combinar a demonstração com você. O site usa Meta e Google para medir as visitas e os pedidos.</small>
 </form><div id="fim" hidden tabindex="-1"><h3></h3><p></p><a class="bt" target="_blank" rel="noopener"></a><small></small><button type="button">Corrigir minhas respostas</button></div></div></div></section>
 <footer class="in"><span>2HIGH Company</span><a href="https://www.instagram.com/2high.co/">@2high.co</a><a href="https://manual.2highcompany.com.br">Manual da Agência com IA</a></footer>
 
 <script>{
 const WHATS="5521977018182",f=document.getElementById("f"),fim=document.getElementById("fim"),q=s=>fim.querySelector(s);
+// de onde a pessoa veio: anúncio, link marcado ou outro site
+let origem="";try{const u=new URLSearchParams(location.search),c=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].map(k=>u.get(k)).filter(Boolean);
+ origem=c.join(" / ")||(u.has("gclid")?"google ads":u.has("fbclid")?"meta":"")||sessionStorage.origem||(document.referrer&&new URL(document.referrer).host!==location.host?new URL(document.referrer).host:"")||"direto";sessionStorage.origem=origem}catch(e){origem=origem||"direto"}
+// guarda o pedido na planilha "Pedidos do site - Plataforma 2HIGH"
+const PLANILHA="https://docs.google.com/forms/d/e/1FAIpQLScI-GxivvwFMX1qOOgG1F_m_8jRESwTJfsY4IgGrRQ8o7ckJA/formResponse";
+const guarda=o=>{const b=new URLSearchParams();for(const k in o)b.set("entry."+k,o[k]);fetch(PLANILHA,{method:"POST",mode:"no-cors",keepalive:true,body:b}).catch(()=>{})};
+const mede=fn=>{try{fn()}catch(e){}};let contado=false,zapUrl="";
 f.addEventListener("submit",e=>{e.preventDefault();
  const d=new FormData(f),v=k=>String(d.get(k)||"").trim(),pequena=v("clientes")==="Menos de 5";
+ const onde=d.getAll("onde").join(", ")||"não informado";
+ guarda({194719351:v("nome"),1019165643:v("zap"),1957067221:v("insta"),1540290082:v("clientes"),885462318:v("fat"),1663506023:onde,1651447124:v("crm"),1923924084:pequena?"Manual":"Demonstração",1947794462:origem});
+ if(!contado){contado=true;mede(()=>pequena?fbq("trackCustom","IndicadoAoManual"):fbq("track","Lead",{content_name:"Plataforma"}));
+  mede(()=>{if(pequena)gtag("event","indicado_ao_manual");else{gtag("event","generate_lead",{send_to:"G-8X526SGQCE"});gtag("event","conversion",{send_to:"AW-17878267015/c0zbCOSpktcdEIfpgs1C",value:1,currency:"BRL"})}})}
+ zapUrl="";
  if(pequena){q("h3").textContent="Antes da central, comece pelo Manual";
   q("p").textContent="Com menos de 5 clientes, você ainda não precisa da central. O Manual da Agência com IA organiza a sua operação agora, por R$ 167.";
   q("a").textContent="VER O MANUAL →";q("a").href="https://manual.2highcompany.com.br";q("small").textContent="";
  }else{q("h3").textContent="Falta um toque, "+v("nome").split(" ")[0];
   q("p").textContent="Suas respostas já estão na mensagem. É só enviar pelo WhatsApp para combinar o seu horário.";
-  const t=["Oi, Luizianna! Quero ver a central funcionando.","Nome: "+v("nome"),"WhatsApp: "+v("zap"),"Instagram: "+v("insta"),"Clientes: "+v("clientes"),"Faturamento: "+v("fat"),"Anuncia em: "+(d.getAll("onde").join(", ")||"não informado"),"CRM: "+v("crm")].join("\n");
-  q("a").textContent="ENVIAR PELO WHATSAPP →";q("a").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);q("small").textContent="Se não abrir, chame no (21) 97701-8182.";
+  const t=["Oi, Luizianna! Quero ver a central funcionando.","Nome: "+v("nome"),"WhatsApp: "+v("zap"),"Instagram: "+v("insta"),"Clientes: "+v("clientes"),"Faturamento: "+v("fat"),"Anuncia em: "+onde,"CRM: "+v("crm")].join("\n");
+  q("a").textContent="ENVIAR PELO WHATSAPP →";q("a").href="https://wa.me/"+WHATS;zapUrl="https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);q("small").textContent="Se não abrir, chame no (21) 97701-8182.";
  }
  f.hidden=true;f.style.display="none";fim.hidden=false;fim.focus({preventScroll:true})});
  const nc=document.getElementById("nc"),np=document.getElementById("np"),T=(i,t)=>document.getElementById(i).textContent=t;
@@ -175,6 +194,8 @@ const conta=()=>{const c=+nc.value,p=+np.value,h=Math.round(c*5*52/12/60+1.5*p*5
 nc.addEventListener("input",conta);np.addEventListener("input",conta);conta();
 const cli=[...document.querySelectorAll(".cli")],E=[["r","Anúncio parado, conta sem saldo","Avisar cliente"],["v","Saldo ok, anúncio no ar","Seguir"]];let k=0;
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{k=1-k;const c=cli[0],e=E[k];c.querySelector("i").className=e[0];c.querySelector("small").textContent=e[1];c.querySelector("strong").textContent=e[2];const n=document.querySelectorAll(".res b");n[0].textContent=1-k;n[2].textContent=10+k;c.classList.remove("novo");void c.offsetWidth;c.classList.add("novo")},4500);
+// o endereço completo só é montado no clique, para nome e telefone não irem para a medição
+q("a").addEventListener("click",e=>{if(!zapUrl)return;e.preventDefault();window.open(zapUrl,"_blank","noopener");mede(()=>fbq("track","Contact"));mede(()=>gtag("event","abriu_whatsapp",{send_to:"G-8X526SGQCE"}))});
 q("button").addEventListener("click",()=>{f.hidden=false;f.style.display="";fim.hidden=true});
 }</script>
 </body></html>
