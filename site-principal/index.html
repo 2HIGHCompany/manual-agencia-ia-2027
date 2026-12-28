@@ -117,6 +117,28 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:no
 <article><div><h3>Seu cliente para de perguntar “e aí, como estamos?”</h3><p>Ele entra e vê o próprio resultado, até a venda quando o CRM está conectado.</p></div><div class="vis"><div class="fu"><span>Contatos</span><div style="width:100%">120</div><span>Visitas</span><div style="width:38%">46</div><span>Vendas</span><div style="width:15%">18</div></div></div></article>
 </div><p class="nt">Clientes e números fictícios, só para mostrar como funciona.</p></section>
 
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px);margin-top:clamp(28px,4vw,48px)}
+.duo article{border-top:2px solid #0a0a0a;padding-top:22px;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:0}
+.duo .qual{font-weight:500;color:#b8380a}.duo h3{font-size:clamp(25px,2.9vw,33px);line-height:1.1;margin-top:8px}
+.duo .vis{color:var(--ink);margin-top:24px;padding:20px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nums div{background:#1b1b1b;border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft);line-height:1.3}.nums b{display:block;font-weight:500;font-size:clamp(22px,2.4vw,28px);color:var(--ink)}
+.lin{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line)}.lin span{color:var(--soft)}.nums+.lin{margin-top:14px}
+.duo ul{margin:18px 0 0;padding:0;list-style:none}.duo li{padding:12px 0;border-bottom:1px solid #d3d0c8}
+.sem .nt{color:#5d5b55;max-width:80ch;margin-top:24px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.duo article{display:block}}
+@media(max-width:480px){.duo .vis{padding:14px}.nums div{padding:10px 8px;font-size:13px}}
+</style>
+<section class="sem sec" id="frentes"><div class="in"><h2>Não é só tráfego. Você também acompanha o Instagram e o CRM de cada cliente</h2>
+<div class="duo">
+<article><p class="qual">Social media</p><h3>O Instagram de todos os clientes da sua agência numa tela só</h3>
+<div class="vis" role="group" aria-label="Exemplo de Instagram com dados fictícios"><div class="nums"><div><b>12.400</b>pessoas alcançadas</div><div><b>+186</b>seguidores no mês</div><div><b>94</b>salvamentos</div></div><div class="lin">Post com mais alcance <span>Bastidor da aula</span></div><div class="lin">Post mais salvo <span>5 exercícios</span></div></div>
+<ul><li>Alcance, engajamento e crescimento de seguidores</li><li>Os posts que deram mais resultado em cada cliente</li><li>Um acesso para o cliente ver o resultado sem pedir relatório</li></ul></article>
+<article><p class="qual">CRM</p><h3>Quantos contatos o comercial do seu cliente respondeu e quantos viraram venda</h3>
+<div class="vis" role="group" aria-label="Exemplo de CRM com dados fictícios"><div class="nums"><div><b>120</b>contatos no mês</div><div><b>14</b>sem resposta</div><div><b>18</b>vendas</div></div><div class="lin">Tempo até a primeira resposta <span>42 min</span></div><div class="lin">Respondidos em até 5 minutos <span>31%</span></div></div>
+<ul><li>Os contatos que ficaram sem resposta</li><li>O tempo que o comercial leva para responder</li><li>O custo de cada contato, de cada reunião e de cada venda</li></ul></article>
+</div><p class="nt">Números fictícios, só para mostrar como funciona. O histórico do Instagram começa a contar quando a conta é conectada. O CRM precisa ter integração aberta.</p></div></section>
+
 <section class="prova sec"><div class="in"><div><blockquote>“A equipe gastava 50 horas por mês só pra saber o que estava acontecendo nas contas.”</blockquote><p>Luizianna Faria, sobre uma das agências que ela opera</p></div></div></section>
 
 <section class="in sec"><h2>Como a sua segunda chega nesse ponto</h2><ol class="cam">
